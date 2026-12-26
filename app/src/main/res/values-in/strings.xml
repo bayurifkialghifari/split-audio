@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SplitAudio</string>
+    <string name="brand_tagline">Kunci fokus audio &amp; arahkan perangkat per aplikasi</string>
+    <string name="brand_subtitle">Cegah video medsos memutus musik di Bluetooth, pilih input mikrofon aktif, dan cek kemampuan asli perangkat.</string>
+
+    <string name="action_stop">Berhenti</string>
+    <string name="action_start">Mulai</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_clear">Hapus</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_copied">Disalin ke papan klip</string>
+    <string name="action_refresh">Muat ulang</string>
+    <string name="action_apply_now">Terapkan kunci fokus</string>
+    <string name="action_adb_commands">Perintah ADB</string>
+    <string name="action_open_settings">Buka pengaturan</string>
+    <string name="action_check_updates">Cek pembaruan</string>
+    <string name="action_download_update">Unduh APK</string>
+    <string name="action_install_update">Pasang pembaruan</string>
+    <string name="action_grant_install">Izinkan pemasangan</string>
+    <string name="action_battery_settings">Penghemat baterai</string>
+    <string name="action_request_shizuku">Izinkan Shizuku</string>
+
+    <string name="github">GitHub</string>
+    <string name="menu">Menu</string>
+    <string name="capabilities">Kemampuan</string>
+    <string name="back">Kembali</string>
+    <string name="updates">Pembaruan</string>
+    <string name="logs">Log</string>
+    <string name="apps">Aplikasi</string>
+    <string name="devices">Perangkat</string>
+
+    <string name="tile_on">Aktif</string>
+    <string name="tile_off">Mati</string>
+    <string name="notification_channel_status">Penjaga latar belakang SplitAudio</string>
+    <string name="notification_channel_status_desc">Menjaga pantauan perangkat audio dan aturan fokus tetap aktif.</string>
+    <string name="notification_channel_capture">Penerusan tangkapan audio SplitAudio</string>
+    <string name="notification_channel_capture_desc">Hanya tampil saat penerusan AudioPlaybackCapture Beta berjalan.</string>
+    <string name="notification_status_title">SplitAudio aktif</string>
+    <string name="notification_status_text">Output: %1$s | %2$d aplikasi dikunci fokus</string>
+    <string name="capture_notification_title">Penerusan audio (Beta)</string>
+    <string name="capture_notification_text">Meneruskan aplikasi yang mendukung ke %1$s</string>
+
+    <string name="card_focus_title">Penjaga Fokus</string>
+    <string name="card_focus_running">Aktif di latar belakang</string>
+    <string name="card_focus_stopped">Ketuk untuk mengaktifkan</string>
+    <string name="card_focus_meta">%1$d dikunci</string>
+
+    <string name="card_devices_title">Perangkat &amp; Mic</string>
+    <string name="card_devices_meta">%1$d out, %2$d in</string>
+
+    <string name="input_bus_label">Pilihan input mikrofon</string>
+    <string name="input_auto">Otomatis</string>
+    <string name="input_phone">Mic HP</string>
+    <string name="input_headset">Headset</string>
+    <string name="input_bluetooth">Bluetooth</string>
+    <string name="input_not_connected">Mikrofon yang dipilih belum terhubung saat ini.</string>
+
+    <string name="output_system">Sistem</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_speaker">Speaker HP</string>
+    <string name="output_wired">Kabel / USB</string>
+
+    <string name="card_rules_label">Aturan per aplikasi</string>
+    <string name="card_rules_counts">%1$d dikunci fokus, %2$d rute tangkapan</string>
+    <string name="card_rules_empty">Belum ada aturan. Buka untuk mengunci aplikasi medsos.</string>
+    <string name="card_privilege_standard">Mode standar</string>
+    <string name="card_privilege_shizuku">Shizuku siap</string>
+    <string name="card_privilege_root">Root siap</string>
+
+    <string name="active_output_prefix">Output aktif:</string>
+    <string name="active_sessions_meta">%1$d sesi audio aktif</string>
+
+    <string name="apps_title">Aturan Aplikasi</string>
+    <string name="apps_search_hint">Cari nama atau paket aplikasi</string>
+    <string name="apps_loading">Memindai aplikasi terpasang</string>
+    <string name="apps_empty">Tidak ada aplikasi yang cocok. Hapus pencarian atau ganti kategori.</string>
+    <string name="apps_error">Gagal membaca daftar aplikasi. Coba muat ulang.</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_music">Musik</string>
+    <string name="filter_social">Medsos</string>
+    <string name="filter_locked">Dikunci</string>
+    <string name="filter_reroute">Tangkapan</string>
+    <string name="cat_music">Musik</string>
+    <string name="cat_social">Medsos</string>
+    <string name="cat_calls">Panggilan</string>
+    <string name="focus_lock_label">Cegah rebut fokus</string>
+    <string name="focus_verified_on">Terverifikasi diabaikan</string>
+    <string name="focus_pending_apply">Menunggu ADB / Shizuku</string>
+    <string name="capture_flag_label">Ikutkan ke tangkapan Beta</string>
+    <string name="banner_standard_mode">Mode standar non-root: ketuk Perintah ADB untuk menerapkan kunci fokus lewat komputer, atau pasang Shizuku untuk kontrol sekali ketuk di HP.</string>
+    <string name="banner_output_limit">Pemisahan output senyap per aplikasi butuh izin sistem MODIFY_AUDIO_ROUTING (root). Target output dipakai sebagai preset untuk AudioPlaybackCapture Beta.</string>
+
+    <string name="devices_title">Panel Perangkat Audio</string>
+    <string name="outputs_section">Perangkat output</string>
+    <string name="inputs_section">Mikrofon input</string>
+    <string name="no_devices">Belum ada perangkat yang dilaporkan Android.</string>
+    <string name="mic_test_title">Tes mikrofon langsung</string>
+    <string name="mic_test_desc">Membuka AudioRecord ke mikrofon pilihan dan menampilkan level RMS asli dalam dBFS.</string>
+    <string name="mic_test_start">Tes mic</string>
+    <string name="mic_test_stop">Hentikan tes</string>
+    <string name="mic_monitor_label">Pantau ke speaker output</string>
+    <string name="mic_permission_denied">Izin mikrofon ditolak. Aktifkan di Pengaturan untuk menguji input.</string>
+
+    <string name="capture_section_title">Penerusan AudioPlaybackCapture (Beta)</string>
+    <string name="capture_section_desc">Menangkap audio USAGE_MEDIA aplikasi yang mengizinkan via MediaProjection dan memutar salinannya ke output pilihan. Di Android non-root, aplikasi yang menolak tangkapan akan senyap dan output asli tidak dibisukan.</string>
+    <string name="capture_target_label">Output tujuan</string>
+    <string name="capture_start">Mulai penerusan</string>
+    <string name="capture_stop">Hentikan penerusan</string>
+    <string name="capture_all_apps">Jika belum ada aplikasi ditandai di menu Aplikasi, Android menangkap semua aplikasi media yang mendukung.</string>
+    <string name="capture_active_status">Berjalan: %1$s</string>
+
+    <string name="logs_title">Log Sesi</string>
+    <string name="logs_empty">Belum ada kejadian tercatat. Nyalakan Penjaga Fokus, sambungkan headset, atau tes mic untuk melihat aktivitas nyata.</string>
+    <string name="logs_memory_note">Hanya tersimpan di memori. Terhapus saat proses aplikasi berhenti.</string>
+    <string name="log_filter_all">Semua</string>
+    <string name="log_filter_focus">Fokus</string>
+    <string name="log_filter_devices">Perangkat</string>
+    <string name="log_filter_system">Sistem</string>
+    <string name="log_filter_capture">Tangkapan</string>
+    <string name="log_filter_update">Pembaruan</string>
+
+    <string name="capabilities_title">Kemampuan Perangkat</string>
+    <string name="capabilities_intro">SplitAudio menampilkan apa yang benar-benar didukung perangkat Android ini tanpa klaim palsu untuk non-root.</string>
+    <string name="cap_device">Perangkat</string>
+    <string name="cap_android">Android API</string>
+    <string name="cap_mode">Mode akses</string>
+    <string name="cap_appops">Kontrol TAKE_AUDIO_FOCUS</string>
+    <string name="cap_routing">MODIFY_AUDIO_ROUTING</string>
+    <string name="cap_shizuku">Shizuku</string>
+    <string name="cap_root">Root (su)</string>
+    <string name="cap_yes">Tersedia</string>
+    <string name="cap_no">Tidak tersedia</string>
+    <string name="cap_shizuku_not_installed">Belum terpasang</string>
+    <string name="cap_shizuku_stopped">Terpasang, belum berjalan</string>
+    <string name="cap_shizuku_no_perm">Berjalan, butuh izin</string>
+    <string name="cap_miui_tip">Catatan MIUI / HyperOS: atur Penghemat baterai ke Tanpa batasan untuk SplitAudio agar layanan latar belakang tidak dimatikan.</string>
+
+    <string name="adb_sheet_title">Perintah ADB Kunci Fokus</string>
+    <string name="adb_sheet_desc">Jalankan sekali dari komputer lewat USB atau Wireless Debugging. Tidak butuh root.</string>
+    <string name="adb_empty_apps">Aktifkan Cegah rebut fokus minimal pada satu aplikasi medsos di menu Aplikasi terlebih dahulu.</string>
+    <string name="adb_apply_label">Kunci aplikasi terpilih</string>
+    <string name="adb_restore_label">Kembalikan default</string>
+    <string name="adb_verify_note">Setelah perintah dijalankan, musik tetap lanjut saat aplikasi tersebut memutar video.</string>
+
+    <string name="updates_title">Pembaruan Aplikasi</string>
+    <string name="updates_current">Terpasang: v%1$s</string>
+    <string name="updates_checking">Memeriksa GitHub Releases</string>
+    <string name="updates_up_to_date">Versi terbaru sudah terpasang (v%1$s).</string>
+    <string name="updates_available">Versi baru tersedia: %1$s</string>
+    <string name="updates_downloading">Mengunduh APK (%1$d%%)</string>
+    <string name="updates_ready">APK selesai diunduh dan terverifikasi. Siap dipasang.</string>
+    <string name="updates_error_prefix">Gagal memeriksa pembaruan:</string>
+    <string name="updates_idle_hint">Memeriksa rilis publik bayurifkialghifari/split-audio di GitHub.</string>
+    <string name="updates_auto_apply_label">Terapkan ulang kunci fokus saat mulai</string>
+    <string name="updates_auto_apply_desc">Hanya berjalan saat Shizuku atau Root aktif.</string>
+
+    <string name="menu_title">Menu SplitAudio</string>
+    <string name="menu_version">Versi %1$s</string>
+    <string name="menu_source">Lihat kode di GitHub</string>
+</resources>

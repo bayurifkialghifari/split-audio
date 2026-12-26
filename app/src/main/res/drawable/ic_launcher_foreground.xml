@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Single incoming bus stem splitting cleanly into two hardware patchbay rails -->
+    <path
+        android:pathData="M28,54 H46"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#F8FAFC" />
+
+    <!-- Upper rail: Bluetooth / Music channel (crisp white) -->
+    <path
+        android:pathData="M46,54 C53,54 55,40 62,40 H74"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#F8FAFC" />
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M78,34a6,6 0 1,1 0,12a6,6 0 1,1 0,-12z" />
+
+    <!-- Lower rail: Phone Speaker / Social channel (obsidian slate) -->
+    <path
+        android:pathData="M46,54 C53,54 55,68 62,68 H74"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#0D121E" />
+    <path
+        android:fillColor="#0D121E"
+        android:pathData="M78,62a6,6 0 1,1 0,12a6,6 0 1,1 0,-12z" />
+
+    <!-- Central splitter junction node -->
+    <path
+        android:fillColor="#0D121E"
+        android:pathData="M46,47.5a6.5,6.5 0 1,1 0,13a6.5,6.5 0 1,1 0,-13z" />
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M46,51a3,3 0 1,1 0,6a3,3 0 1,1 0,-6z" />
+</vector>

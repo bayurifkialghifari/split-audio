@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SplitAudio</string>
+    <string name="brand_tagline">Per-app audio focus and device routing</string>
+    <string name="brand_subtitle">Stop social videos from pausing music on Bluetooth, choose your active mic input, and inspect real device capabilities.</string>
+
+    <string name="action_stop">Stop</string>
+    <string name="action_start">Start</string>
+    <string name="action_close">Close</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copied">Copied to clipboard</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_apply_now">Apply focus lock</string>
+    <string name="action_adb_commands">ADB commands</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_check_updates">Check updates</string>
+    <string name="action_download_update">Download APK</string>
+    <string name="action_install_update">Install update</string>
+    <string name="action_grant_install">Allow app installs</string>
+    <string name="action_battery_settings">Battery optimization</string>
+    <string name="action_request_shizuku">Authorize Shizuku</string>
+
+    <string name="github">GitHub</string>
+    <string name="menu">Menu</string>
+    <string name="capabilities">Capabilities</string>
+    <string name="back">Back</string>
+    <string name="updates">Updates</string>
+    <string name="logs">Logs</string>
+    <string name="apps">Apps</string>
+    <string name="devices">Devices</string>
+
+    <string name="tile_on">Active</string>
+    <string name="tile_off">Off</string>
+    <string name="notification_channel_status">SplitAudio background guard</string>
+    <string name="notification_channel_status_desc">Keeps audio device monitoring and focus rules active.</string>
+    <string name="notification_channel_capture">SplitAudio capture reroute</string>
+    <string name="notification_channel_capture_desc">Shown only while Beta AudioPlaybackCapture reroute runs.</string>
+    <string name="notification_status_title">SplitAudio active</string>
+    <string name="notification_status_text">Output: %1$s | %2$d apps focus-locked</string>
+    <string name="capture_notification_title">Audio capture reroute (Beta)</string>
+    <string name="capture_notification_text">Mirroring eligible apps to %1$s</string>
+
+    <string name="card_focus_title">Focus Guard</string>
+    <string name="card_focus_running">Running in background</string>
+    <string name="card_focus_stopped">Tap to start guard</string>
+    <string name="card_focus_meta">%1$d locked</string>
+
+    <string name="card_devices_title">Devices &amp; Mic</string>
+    <string name="card_devices_meta">%1$d out, %2$d in</string>
+
+    <string name="input_bus_label">Preferred mic input</string>
+    <string name="input_auto">Auto</string>
+    <string name="input_phone">Phone mic</string>
+    <string name="input_headset">Headset</string>
+    <string name="input_bluetooth">Bluetooth</string>
+    <string name="input_not_connected">Selected mic is not connected on this device right now.</string>
+
+    <string name="output_system">System</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_speaker">Speaker</string>
+    <string name="output_wired">Wired / USB</string>
+
+    <string name="card_rules_label">Per-app rules</string>
+    <string name="card_rules_counts">%1$d focus locked, %2$d capture reroute</string>
+    <string name="card_rules_empty">No app rules yet. Open to lock social apps.</string>
+    <string name="card_privilege_standard">Standard mode</string>
+    <string name="card_privilege_shizuku">Shizuku ready</string>
+    <string name="card_privilege_root">Root ready</string>
+
+    <string name="active_output_prefix">Active output:</string>
+    <string name="active_sessions_meta">%1$d active playback session</string>
+
+    <string name="apps_title">App Rules</string>
+    <string name="apps_search_hint">Search app name or package</string>
+    <string name="apps_loading">Scanning installed apps</string>
+    <string name="apps_empty">No apps match this filter. Clear search or switch category.</string>
+    <string name="apps_error">Could not read installed apps. Try refreshing.</string>
+    <string name="filter_all">All</string>
+    <string name="filter_music">Music</string>
+    <string name="filter_social">Social</string>
+    <string name="filter_locked">Locked</string>
+    <string name="filter_reroute">Reroute</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_calls">Calls</string>
+    <string name="focus_lock_label">Block focus steal</string>
+    <string name="focus_verified_on">Verified ignored</string>
+    <string name="focus_pending_apply">Pending ADB / Shizuku</string>
+    <string name="capture_flag_label">Include in Beta capture</string>
+    <string name="banner_standard_mode">Non-root Standard mode: tap ADB commands to apply focus locks from a computer, or install Shizuku for one-tap control on phone.</string>
+    <string name="banner_output_limit">Per-app silent output splitting requires system MODIFY_AUDIO_ROUTING (root). Selected output targets work as presets for Beta AudioPlaybackCapture.</string>
+
+    <string name="devices_title">Audio Patchbay</string>
+    <string name="outputs_section">Output devices</string>
+    <string name="inputs_section">Input microphones</string>
+    <string name="no_devices">No devices reported by Android yet.</string>
+    <string name="mic_test_title">Live mic tester</string>
+    <string name="mic_test_desc">Opens AudioRecord pinned to your selected mic input and shows real RMS level in dBFS.</string>
+    <string name="mic_test_start">Test mic</string>
+    <string name="mic_test_stop">Stop test</string>
+    <string name="mic_monitor_label">Monitor to output speaker</string>
+    <string name="mic_permission_denied">Microphone permission was denied. Enable it in Settings to test inputs.</string>
+
+    <string name="capture_section_title">AudioPlaybackCapture reroute (Beta)</string>
+    <string name="capture_section_desc">Captures eligible USAGE_MEDIA apps via MediaProjection and plays a copy to the selected target output. On non-root Android, apps that opt out of capture produce silence and original output is not muted.</string>
+    <string name="capture_target_label">Target output</string>
+    <string name="capture_start">Start capture reroute</string>
+    <string name="capture_stop">Stop capture reroute</string>
+    <string name="capture_all_apps">If no apps are flagged in Apps, Android captures all eligible media apps.</string>
+    <string name="capture_active_status">Running: %1$s</string>
+
+    <string name="logs_title">Session Log</string>
+    <string name="logs_empty">No events recorded yet. Toggle Focus Guard, plug in a headset, or test a mic to see real activity here.</string>
+    <string name="logs_memory_note">Stored in memory only. Cleared when the app process stops.</string>
+    <string name="log_filter_all">All</string>
+    <string name="log_filter_focus">Focus</string>
+    <string name="log_filter_devices">Devices</string>
+    <string name="log_filter_system">System</string>
+    <string name="log_filter_capture">Capture</string>
+    <string name="log_filter_update">Update</string>
+
+    <string name="capabilities_title">Device Capabilities</string>
+    <string name="capabilities_intro">SplitAudio reports what this Android device genuinely supports without claiming impossible non-root routing.</string>
+    <string name="cap_device">Device</string>
+    <string name="cap_android">Android API</string>
+    <string name="cap_mode">Privilege mode</string>
+    <string name="cap_appops">TAKE_AUDIO_FOCUS control</string>
+    <string name="cap_routing">MODIFY_AUDIO_ROUTING</string>
+    <string name="cap_shizuku">Shizuku</string>
+    <string name="cap_root">Root (su)</string>
+    <string name="cap_yes">Available</string>
+    <string name="cap_no">Unavailable</string>
+    <string name="cap_shizuku_not_installed">Not installed</string>
+    <string name="cap_shizuku_stopped">Installed, not running</string>
+    <string name="cap_shizuku_no_perm">Running, needs permission</string>
+    <string name="cap_miui_tip">MIUI / HyperOS note: set Battery saver to No restrictions for SplitAudio so the background guard stays alive.</string>
+
+    <string name="adb_sheet_title">ADB Focus Lock Commands</string>
+    <string name="adb_sheet_desc">Run these once from a computer connected via USB or Wireless Debugging. No root required.</string>
+    <string name="adb_empty_apps">Turn on Block focus steal on at least one social app in Apps first.</string>
+    <string name="adb_apply_label">Lock selected apps</string>
+    <string name="adb_restore_label">Restore defaults</string>
+    <string name="adb_verify_note">After running the command, your music will keep playing when those apps start videos.</string>
+
+    <string name="updates_title">App Updates</string>
+    <string name="updates_current">Installed: v%1$s</string>
+    <string name="updates_checking">Checking GitHub Releases</string>
+    <string name="updates_up_to_date">You are on the latest release (v%1$s).</string>
+    <string name="updates_available">New version available: %1$s</string>
+    <string name="updates_downloading">Downloading APK (%1$d%%)</string>
+    <string name="updates_ready">APK downloaded and verified. Ready to install.</string>
+    <string name="updates_error_prefix">Update check failed:</string>
+    <string name="updates_idle_hint">Checks public releases from bayurifkialghifari/split-audio on GitHub.</string>
+    <string name="updates_auto_apply_label">Re-apply focus locks on service start</string>
+    <string name="updates_auto_apply_desc">Only runs when Shizuku or Root is active.</string>
+
+    <string name="menu_title">SplitAudio Menu</string>
+    <string name="menu_version">Version %1$s</string>
+    <string name="menu_source">View source on GitHub</string>
+</resources>
