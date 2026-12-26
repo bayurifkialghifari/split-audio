@@ -3,38 +3,36 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Single incoming bus stem splitting cleanly into two hardware patchbay rails -->
+    <!-- Left fader recessed track (Music / Bluetooth channel) -->
     <path
-        android:pathData="M28,54 H46"
-        android:strokeWidth="6"
-        android:strokeLineCap="round"
-        android:strokeColor="#F8FAFC" />
+        android:fillColor="#2E2E34"
+        android:pathData="M36,24 L42,24 A3,3 0 0,1 45,27 L45,81 A3,3 0 0,1 42,84 L36,84 A3,3 0 0,1 33,81 L33,27 A3,3 0 0,1 36,24 Z" />
+    <!-- Left active crimson fill below knob -->
+    <path
+        android:fillColor="#C81E1E"
+        android:pathData="M36,42 L42,42 L42,81 A3,3 0 0,1 39,84 A3,3 0 0,1 36,81 Z" />
+    <!-- Right fader recessed track (Social / Speaker channel) -->
+    <path
+        android:fillColor="#2E2E34"
+        android:pathData="M66,24 L72,24 A3,3 0 0,1 75,27 L75,81 A3,3 0 0,1 72,84 L66,84 A3,3 0 0,1 63,81 L63,27 A3,3 0 0,1 66,24 Z" />
+    <!-- Right muted white fill below knob -->
+    <path
+        android:fillColor="#7B7B84"
+        android:pathData="M66,64 L72,64 L72,81 A3,3 0 0,1 69,84 A3,3 0 0,1 66,81 Z" />
 
-    <!-- Upper rail: Bluetooth / Music channel (crisp white) -->
+    <!-- Left fader cap (Signal Crimson, positioned high) -->
     <path
-        android:pathData="M46,54 C53,54 55,40 62,40 H74"
-        android:strokeWidth="6"
-        android:strokeLineCap="round"
-        android:strokeColor="#F8FAFC" />
+        android:fillColor="#C81E1E"
+        android:pathData="M29,34 L49,34 A4,4 0 0,1 53,38 L53,48 A4,4 0 0,1 49,52 L29,52 A4,4 0 0,1 25,48 L25,38 A4,4 0 0,1 29,34 Z" />
     <path
-        android:fillColor="#F8FAFC"
-        android:pathData="M78,34a6,6 0 1,1 0,12a6,6 0 1,1 0,-12z" />
+        android:fillColor="#F5F5F4"
+        android:pathData="M31,42 L47,42 L47,44 L31,44 Z" />
 
-    <!-- Lower rail: Phone Speaker / Social channel (obsidian slate) -->
+    <!-- Right fader cap (Matte off-white, positioned low) -->
     <path
-        android:pathData="M46,54 C53,54 55,68 62,68 H74"
-        android:strokeWidth="6"
-        android:strokeLineCap="round"
-        android:strokeColor="#0D121E" />
+        android:fillColor="#F5F5F4"
+        android:pathData="M59,56 L79,56 A4,4 0 0,1 83,60 L83,70 A4,4 0 0,1 79,74 L59,74 A4,4 0 0,1 55,70 L55,60 A4,4 0 0,1 59,56 Z" />
     <path
-        android:fillColor="#0D121E"
-        android:pathData="M78,62a6,6 0 1,1 0,12a6,6 0 1,1 0,-12z" />
-
-    <!-- Central splitter junction node -->
-    <path
-        android:fillColor="#0D121E"
-        android:pathData="M46,47.5a6.5,6.5 0 1,1 0,13a6.5,6.5 0 1,1 0,-13z" />
-    <path
-        android:fillColor="#F8FAFC"
-        android:pathData="M46,51a3,3 0 1,1 0,6a3,3 0 1,1 0,-6z" />
+        android:fillColor="#141416"
+        android:pathData="M61,64 L77,64 L77,66 L61,66 Z" />
 </vector>

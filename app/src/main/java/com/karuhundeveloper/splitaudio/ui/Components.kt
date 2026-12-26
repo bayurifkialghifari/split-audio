@@ -28,9 +28,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,8 +41,8 @@ import com.karuhundeveloper.splitaudio.ui.theme.SplitAudioThemeTokens
 import kotlin.math.roundToInt
 
 /**
- * SplitAudio brand mark: matte Studio Cobalt patchbay tile with a single incoming
- * white bus stem splitting through an obsidian node into two parallel output rails.
+ * SplitAudio brand mark: matte graphite studio mixer tile with two bold fader tracks.
+ * Left Signal Crimson fader rides high (Music / Bluetooth); right matte white fader sits low (Social / Speaker).
  */
 @Composable
 fun SplitAudioMark(modifier: Modifier = Modifier) {
@@ -52,48 +50,90 @@ fun SplitAudioMark(modifier: Modifier = Modifier) {
         val w = size.width
         val h = size.height
 
+        // Matte charcoal hardware chassis
         drawRoundRect(
-            color = Color(0xFF1B4FD8),
+            color = Color(0xFF141416),
             topLeft = Offset.Zero,
             size = Size(w, h),
             cornerRadius = CornerRadius(w * 0.24f, w * 0.24f),
         )
 
-        val fg = Color(0xFFF8FAFC)
-        val dark = Color(0xFF0D121E)
-        val strokeW = w * 0.072f
-        val stroke = Stroke(width = strokeW, cap = StrokeCap.Round)
+        val slotColor = Color(0xFF2E2E34)
+        val crimson = Color(0xFFC81E1E)
+        val white = Color(0xFFF5F5F4)
+        val rightFill = Color(0xFF7B7B84)
+        val darkLine = Color(0xFF141416)
 
-        // Incoming stem
+        val trackW = w * 0.11f
+        val trackTop = h * 0.19f
+        val trackH = h * 0.62f
+        val trackR = CornerRadius(trackW / 2f, trackW / 2f)
+
+        val leftX = w * 0.34f
+        val rightX = w * 0.66f
+
+        // Recessed mixer slots
+        drawRoundRect(
+            color = slotColor,
+            topLeft = Offset(leftX - trackW / 2f, trackTop),
+            size = Size(trackW, trackH),
+            cornerRadius = trackR,
+        )
+        drawRoundRect(
+            color = slotColor,
+            topLeft = Offset(rightX - trackW / 2f, trackTop),
+            size = Size(trackW, trackH),
+            cornerRadius = trackR,
+        )
+
+        // Lower filled track segments (indicating opposing levels)
+        val leftKnobCenterY = h * 0.39f
+        val rightKnobCenterY = h * 0.62f
+        drawRoundRect(
+            color = crimson,
+            topLeft = Offset(leftX - trackW / 2f, leftKnobCenterY),
+            size = Size(trackW, (trackTop + trackH) - leftKnobCenterY),
+            cornerRadius = trackR,
+        )
+        drawRoundRect(
+            color = rightFill,
+            topLeft = Offset(rightX - trackW / 2f, rightKnobCenterY),
+            size = Size(trackW, (trackTop + trackH) - rightKnobCenterY),
+            cornerRadius = trackR,
+        )
+
+        // Hardware fader caps
+        val capW = w * 0.26f
+        val capH = h * 0.18f
+        val capR = CornerRadius(w * 0.045f, w * 0.045f)
+
+        drawRoundRect(
+            color = crimson,
+            topLeft = Offset(leftX - capW / 2f, leftKnobCenterY - capH / 2f),
+            size = Size(capW, capH),
+            cornerRadius = capR,
+        )
         drawLine(
-            color = fg,
-            start = Offset(w * 0.20f, h * 0.50f),
-            end = Offset(w * 0.41f, h * 0.50f),
-            strokeWidth = strokeW,
+            color = white,
+            start = Offset(leftX - capW * 0.30f, leftKnobCenterY),
+            end = Offset(leftX + capW * 0.30f, leftKnobCenterY),
+            strokeWidth = h * 0.025f,
             cap = StrokeCap.Round,
         )
 
-        // Upper rail (Bluetooth / Music)
-        val upper = Path().apply {
-            moveTo(w * 0.41f, h * 0.50f)
-            cubicTo(w * 0.50f, h * 0.50f, w * 0.52f, h * 0.31f, w * 0.62f, h * 0.31f)
-            lineTo(w * 0.72f, h * 0.31f)
-        }
-        drawPath(upper, color = fg, style = stroke)
-        drawCircle(color = fg, radius = w * 0.072f, center = Offset(w * 0.76f, h * 0.31f))
-
-        // Lower rail (Phone Speaker / Social)
-        val lower = Path().apply {
-            moveTo(w * 0.41f, h * 0.50f)
-            cubicTo(w * 0.50f, h * 0.50f, w * 0.52f, h * 0.69f, w * 0.62f, h * 0.69f)
-            lineTo(w * 0.72f, h * 0.69f)
-        }
-        drawPath(lower, color = dark, style = stroke)
-        drawCircle(color = dark, radius = w * 0.072f, center = Offset(w * 0.76f, h * 0.69f))
-
-        // Central splitter junction node
-        drawCircle(color = dark, radius = w * 0.082f, center = Offset(w * 0.41f, h * 0.50f))
-        drawCircle(color = fg, radius = w * 0.036f, center = Offset(w * 0.41f, h * 0.50f))
+        drawRoundRect(
+            color = white,
+            topLeft = Offset(rightX - capW / 2f, rightKnobCenterY - capH / 2f),
+            size = Size(capW, capH),
+            cornerRadius = capR,
+        )
+        drawLine(
+            color = darkLine,
+            start = Offset(rightX - capW * 0.30f, rightKnobCenterY),
+            end = Offset(rightX + capW * 0.30f, rightKnobCenterY),
+            strokeWidth = h * 0.025f,
+            cap = StrokeCap.Round,
+        )
     }
 }
 
@@ -137,7 +177,7 @@ fun InputSegmentedPill(
             items.forEach { target ->
                 val isSelected = target == selected
                 val textColor by animateColorAsState(
-                    targetValue = if (isSelected) palette.accent else palette.muted,
+                    targetValue = if (isSelected) palette.text else palette.muted,
                     label = "inputLabelColor",
                 )
                 Box(
@@ -203,9 +243,9 @@ fun RmsMeterBar(
             val active = i < activeCount
             val color = when {
                 !active -> palette.surfaceMuted
-                i >= segments - 4 -> palette.error
+                i >= segments - 4 -> palette.accent
                 i >= segments - 8 -> palette.warningText
-                else -> palette.accent
+                else -> palette.text
             }
             drawRoundRect(
                 color = color,

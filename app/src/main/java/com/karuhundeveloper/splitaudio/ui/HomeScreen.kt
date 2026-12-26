@@ -164,7 +164,7 @@ fun HomeScreen(
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = FontWeight.Medium,
                             ),
-                            color = palette.accent,
+                            color = palette.muted,
                         )
                     }
                 }
@@ -359,8 +359,8 @@ private fun HomeActionCard(
     val bg = if (filled) palette.accent else palette.surface
     val fg = if (filled) palette.onAccent else palette.text
     val subFg = if (filled) palette.onAccent.copy(alpha = 0.86f) else palette.muted
-    val iconTint = if (filled) palette.onAccent else palette.accent
-    val iconBg = if (filled) palette.onAccent.copy(alpha = 0.16f) else palette.accentSoft
+    val iconTint = if (filled) palette.onAccent else palette.text
+    val iconBg = if (filled) palette.onAccent.copy(alpha = 0.16f) else palette.surfaceMuted
     val border = if (filled) null else BorderStroke(1.dp, palette.border)
 
     Surface(

@@ -1,6 +1,7 @@
 package com.karuhundeveloper.splitaudio.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BluetoothAudio
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headset
 import androidx.compose.material.icons.rounded.Mic
@@ -38,6 +41,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -79,6 +86,7 @@ fun DevicesScreen(
     val palette = SplitAudioThemeTokens.palette
     val bestOut = AudioDeviceClassifier.pickBestOutput(outputs, OutputTarget.SYSTEM)
     val bestIn = AudioDeviceClassifier.pickBestInput(inputs, selectedInput)
+    var showExperimentalCapture by remember { mutableStateOf(captureRunning) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -186,8 +194,8 @@ fun DevicesScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (micTesting) palette.error else palette.accent,
-                            contentColor = palette.onAccent,
+                            containerColor = if (micTesting) palette.accent else palette.text,
+                            contentColor = if (micTesting) palette.onAccent else palette.surface,
                         ),
                     ) {
                         Icon(
@@ -198,87 +206,6 @@ fun DevicesScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             stringResource(if (micTesting) R.string.mic_test_stop else R.string.mic_test_start),
-                        )
-                    }
-                }
-            }
-
-            // Beta AudioPlaybackCapture reroute card
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = palette.surface,
-                border = BorderStroke(1.dp, palette.border),
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.GraphicEq,
-                            contentDescription = null,
-                            tint = palette.accent,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.capture_section_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = palette.text,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(R.string.capture_section_desc),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-                        color = palette.muted,
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(R.string.capture_all_apps),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.muted,
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        listOf(
-                            OutputTarget.SPEAKER,
-                            OutputTarget.BLUETOOTH,
-                            OutputTarget.WIRED_USB,
-                        ).forEach { target ->
-                            FilterChip(
-                                selected = captureOutput == target,
-                                onClick = { onSelectCaptureOutput(target) },
-                                label = { Text(outputTargetLabel(target)) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = palette.accentSoft,
-                                    selectedLabelColor = palette.accent,
-                                ),
-                            )
-                        }
-                    }
-                    if (captureRunning && captureStatus.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        StatusTag(
-                            text = stringResource(R.string.capture_active_status, captureStatus),
-                            backgroundColor = palette.successSoft,
-                            contentColor = palette.success,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedButton(
-                        onClick = onToggleCaptureReroute,
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, if (captureRunning) palette.error else palette.accent),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (captureRunning) R.string.capture_stop else R.string.capture_start,
-                            ),
-                            color = if (captureRunning) palette.error else palette.accent,
                         )
                     }
                 }
@@ -307,6 +234,111 @@ fun DevicesScreen(
                 devices = inputs,
                 activeId = bestIn?.id,
             )
+
+            // Collapsed Experimental Audio Mirror / Reroute (Beta)
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = palette.surface,
+                border = BorderStroke(1.dp, palette.border),
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showExperimentalCapture = !showExperimentalCapture }
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.GraphicEq,
+                            contentDescription = null,
+                            tint = if (captureRunning) palette.accent else palette.muted,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.capture_section_title),
+                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
+                                color = palette.text,
+                            )
+                            Text(
+                                text = stringResource(R.string.capture_collapsed_hint),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.muted,
+                            )
+                        }
+                        Icon(
+                            imageVector = if (showExperimentalCapture) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = palette.muted,
+                        )
+                    }
+
+                    if (showExperimentalCapture) {
+                        HorizontalDivider(color = palette.divider)
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                text = stringResource(R.string.capture_section_desc),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                                color = palette.muted,
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = stringResource(R.string.capture_all_apps),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.muted,
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                listOf(
+                                    OutputTarget.SPEAKER,
+                                    OutputTarget.BLUETOOTH,
+                                    OutputTarget.WIRED_USB,
+                                ).forEach { target ->
+                                    FilterChip(
+                                        selected = captureOutput == target,
+                                        onClick = { onSelectCaptureOutput(target) },
+                                        label = { Text(outputTargetLabel(target)) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = palette.surfaceMuted,
+                                            selectedLabelColor = palette.text,
+                                        ),
+                                    )
+                                }
+                            }
+                            if (captureRunning && captureStatus.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                StatusTag(
+                                    text = stringResource(R.string.capture_active_status, captureStatus),
+                                    backgroundColor = palette.successSoft,
+                                    contentColor = palette.success,
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(12.dp))
+                            OutlinedButton(
+                                onClick = onToggleCaptureReroute,
+                                modifier = Modifier.fillMaxWidth().height(46.dp),
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (captureRunning) palette.accent else palette.border,
+                                ),
+                            ) {
+                                Text(
+                                    text = stringResource(
+                                        if (captureRunning) R.string.capture_stop else R.string.capture_start,
+                                    ),
+                                    color = if (captureRunning) palette.accent else palette.text,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -357,7 +389,7 @@ private fun DeviceListCard(
                         Icon(
                             imageVector = icon,
                             contentDescription = null,
-                            tint = if (isActive) palette.accent else palette.muted,
+                            tint = if (isActive) palette.text else palette.muted,
                             modifier = Modifier.size(22.dp),
                         )
                         Spacer(modifier = Modifier.width(14.dp))
