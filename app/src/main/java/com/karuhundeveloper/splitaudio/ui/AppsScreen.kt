@@ -350,6 +350,7 @@ fun AppsScreen(
                             rule = rule,
                             expanded = expanded,
                             focusVerified = verified,
+                            canVerifyFocus = capabilities.canModifyAppOpsFocus,
                             onToggleExpand = {
                                 expandedPackage = if (expanded) null else app.packageName
                             },
@@ -384,6 +385,7 @@ private fun AppRuleRow(
     rule: AppRule,
     expanded: Boolean,
     focusVerified: Boolean?,
+    canVerifyFocus: Boolean,
     onToggleExpand: () -> Unit,
     onToggleFocusLock: (Boolean) -> Unit,
     onSelectOutput: (OutputTarget) -> Unit,
@@ -452,13 +454,17 @@ private fun AppRuleRow(
                 if (isLocked) {
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = if (focusVerified == true) {
-                            stringResource(R.string.focus_verified_on)
-                        } else {
-                            stringResource(R.string.focus_pending_apply)
+                        text = when {
+                            focusVerified == true -> stringResource(R.string.focus_verified_on)
+                            canVerifyFocus -> stringResource(R.string.focus_pending_apply)
+                            else -> stringResource(R.string.focus_unverified_standard)
                         },
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                        color = if (focusVerified == true) palette.success else palette.warningText,
+                        color = when {
+                            focusVerified == true -> palette.success
+                            canVerifyFocus -> palette.warningText
+                            else -> palette.muted
+                        },
                     )
                 }
             }

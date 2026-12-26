@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.3
+
+- Clarified focus-lock status in Standard mode (`Selected (cannot verify without Shizuku)`) instead of showing a misleading `Pending ADB / Shizuku` label after running ADB commands externally.
+- Automatically verifies `TAKE_AUDIO_FOCUS` status for locked apps when Shizuku or Root is active.
+
 ## v0.1.2
 
 - Added direct official **Shizuku** download buttons (**Google Play Store** and **GitHub Releases APK**) inside both `Apply Focus Lock` and `Device Capabilities` sheets, plus links in `README.md`.

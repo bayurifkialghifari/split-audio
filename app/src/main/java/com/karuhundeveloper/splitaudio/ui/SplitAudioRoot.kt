@@ -122,6 +122,14 @@ fun SplitAudioRoot(
         scope.launch {
             val report = PrivilegeDetector.detect(context)
             RuntimeState.setCapabilities(report)
+            if (report.canModifyAppOpsFocus) {
+                val lockedPkgs = RuntimeState.rules.value.values
+                    .filter { it.focusAction == FocusAction.BLOCK_FOCUS_STEAL }
+                    .map { it.packageName }
+                lockedPkgs.forEach { pkg ->
+                    FocusGuardApplier.verifyPackage(pkg, report.privilegeMode)
+                }
+            }
         }
     }
 

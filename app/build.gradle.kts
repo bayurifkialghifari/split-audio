@@ -8,8 +8,8 @@ plugins {
 }
 
 // CI passes the tag-derived version as -PappVersionName/-PappVersionCode.
-val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.2"
-val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "102").toInt()
+val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.3"
+val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "103").toInt()
 
 val localSigning = Properties().apply {
     val file = rootProject.file("keystore.properties")

@@ -90,7 +90,8 @@
     <string name="cat_calls">Calls</string>
     <string name="focus_lock_label">Block focus steal</string>
     <string name="focus_verified_on">Verified ignored</string>
-    <string name="focus_pending_apply">Pending ADB / Shizuku</string>
+    <string name="focus_pending_apply">Pending apply (Shizuku / Root)</string>
+    <string name="focus_unverified_standard">Selected (cannot verify without Shizuku)</string>
     <string name="capture_flag_label">Include in Beta capture</string>
     <string name="banner_standard_mode">2 quick steps: tap Lock social apps, then apply with Shizuku (directly on phone, no PC) or copy the ADB command once.</string>
     <string name="social_locked_toast">Locked %1$d social apps</string>

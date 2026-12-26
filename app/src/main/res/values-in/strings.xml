@@ -90,7 +90,8 @@
     <string name="cat_calls">Panggilan</string>
     <string name="focus_lock_label">Cegah rebut fokus</string>
     <string name="focus_verified_on">Terverifikasi diabaikan</string>
-    <string name="focus_pending_apply">Menunggu ADB / Shizuku</string>
+    <string name="focus_pending_apply">Menunggu diterapkan (Shizuku / Root)</string>
+    <string name="focus_unverified_standard">Dipilih (tidak bisa dicek tanpa Shizuku)</string>
     <string name="capture_flag_label">Ikutkan ke tangkapan Beta</string>
     <string name="banner_standard_mode">2 langkah simpel: ketuk Kunci semua medsos, lalu terapkan lewat Shizuku (langsung dari HP tanpa PC) atau salin perintah ADB sekali saja.</string>
     <string name="social_locked_toast">%1$d aplikasi medsos dikunci</string>
