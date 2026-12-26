@@ -36,7 +36,7 @@ Android restricts silent OS-level per-app output separation (`MODIFY_AUDIO_ROUTI
 adb shell appops set com.facebook.katana TAKE_AUDIO_FOCUS ignore
 ```
 
-If you install **Shizuku**, SplitAudio can apply and verify those rules directly on the phone without a computer.
+If you install **Shizuku** ([Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [GitHub APK](https://github.com/RikkaApps/Shizuku/releases/latest)), SplitAudio can apply and verify those rules directly on the phone without a computer.
 
 To restore an app back to Android's default behavior:
 

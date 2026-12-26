@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.2
+
+- Added direct official **Shizuku** download buttons (**Google Play Store** and **GitHub Releases APK**) inside both `Apply Focus Lock` and `Device Capabilities` sheets, plus links in `README.md`.
+
 ## v0.1.1
 
 - Redesigned visual identity to Matte Monochrome + Signal Crimson (replacing Studio Cobalt).

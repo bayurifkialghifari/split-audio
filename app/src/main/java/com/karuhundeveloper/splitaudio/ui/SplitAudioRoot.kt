@@ -352,6 +352,12 @@ fun SplitAudioRoot(
                         scope.launch { snackbar.showSnackbar(it.message ?: "Shizuku request failed") }
                     }
             },
+            onOpenShizukuPlay = {
+                openUrl("https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api")
+            },
+            onOpenShizukuApk = {
+                openUrl("https://github.com/RikkaApps/Shizuku/releases/latest")
+            },
             onOpenBatterySettings = ::openBatterySettings,
             onRefresh = ::refreshCapabilities,
             onDismiss = { showCapabilities = false },
@@ -365,7 +371,12 @@ fun SplitAudioRoot(
         AdbCommandsSheet(
             lockedPackages = lockedPkgs,
             onCopy = ::copyToClipboard,
-            onOpenShizukuSite = { openUrl("https://shizuku.rikka.app/") },
+            onOpenShizukuPlay = {
+                openUrl("https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api")
+            },
+            onOpenShizukuApk = {
+                openUrl("https://github.com/RikkaApps/Shizuku/releases/latest")
+            },
             onOpenDevOptions = {
                 runCatching {
                     context.startActivity(

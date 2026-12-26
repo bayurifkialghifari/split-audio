@@ -13,7 +13,8 @@
     <string name="action_refresh">Muat ulang</string>
     <string name="action_apply_now">Terapkan kunci fokus</string>
     <string name="action_lock_social">Kunci semua medsos</string>
-    <string name="action_open_shizuku_site">Pasang Shizuku (tanpa PC)</string>
+    <string name="action_open_shizuku_site">Shizuku (Play Store)</string>
+    <string name="action_download_shizuku_apk">APK Shizuku (GitHub)</string>
     <string name="action_open_dev_options">Opsi pengembang</string>
     <string name="action_adb_commands">Perintah ADB</string>
     <string name="action_open_settings">Buka pengaturan</string>

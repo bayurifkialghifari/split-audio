@@ -194,6 +194,8 @@ private fun MenuActionRow(
 fun CapabilitiesSheet(
     capabilities: CapabilityReport,
     onRequestShizuku: () -> Unit,
+    onOpenShizukuPlay: () -> Unit,
+    onOpenShizukuApk: () -> Unit,
     onOpenBatterySettings: () -> Unit,
     onRefresh: () -> Unit,
     onDismiss: () -> Unit,
@@ -274,6 +276,33 @@ fun CapabilitiesSheet(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+            if (!capabilities.shizukuInstalled) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(
+                        onClick = onOpenShizukuPlay,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.text,
+                            contentColor = palette.surface,
+                        ),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(stringResource(R.string.action_open_shizuku_site), fontSize = 12.sp)
+                    }
+                    OutlinedButton(
+                        onClick = onOpenShizukuApk,
+                        modifier = Modifier.weight(1f),
+                        border = BorderStroke(1.dp, palette.border),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(stringResource(R.string.action_download_shizuku_apk), fontSize = 12.sp, color = palette.text)
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -338,7 +367,8 @@ private fun CapRow(
 fun AdbCommandsSheet(
     lockedPackages: List<String>,
     onCopy: (String) -> Unit,
-    onOpenShizukuSite: () -> Unit,
+    onOpenShizukuPlay: () -> Unit,
+    onOpenShizukuApk: () -> Unit,
     onOpenDevOptions: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -376,7 +406,7 @@ fun AdbCommandsSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Button(
-                    onClick = onOpenShizukuSite,
+                    onClick = onOpenShizukuPlay,
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.text,
@@ -387,13 +417,22 @@ fun AdbCommandsSheet(
                     Text(stringResource(R.string.action_open_shizuku_site), fontSize = 12.sp)
                 }
                 OutlinedButton(
-                    onClick = onOpenDevOptions,
+                    onClick = onOpenShizukuApk,
                     modifier = Modifier.weight(1f),
                     border = BorderStroke(1.dp, palette.border),
                     shape = RoundedCornerShape(10.dp),
                 ) {
-                    Text(stringResource(R.string.action_open_dev_options), fontSize = 12.sp, color = palette.text)
+                    Text(stringResource(R.string.action_download_shizuku_apk), fontSize = 12.sp, color = palette.text)
                 }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = onOpenDevOptions,
+                modifier = Modifier.fillMaxWidth(),
+                border = BorderStroke(1.dp, palette.border),
+                shape = RoundedCornerShape(10.dp),
+            ) {
+                Text(stringResource(R.string.action_open_dev_options), fontSize = 12.sp, color = palette.text)
             }
             Spacer(modifier = Modifier.height(16.dp))
 
