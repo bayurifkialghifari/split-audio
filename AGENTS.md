@@ -27,7 +27,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 ## Visual & copy rules
 
-- Single UI accent: **Studio Cobalt** (`#1B4FD8` light, `#5A8BFF` dark) on matte neutral zinc/carbon base.
+- Single UI accent: **Signal Crimson** (`#C81E1E` light, `#FF5A52` dark) on matte monochrome stone/carbon base.
 - No em dashes, no decorative emojis, no AI buzzwords, no endless pulsing animations.
 - Verify both light and dark themes on real device screens.
 

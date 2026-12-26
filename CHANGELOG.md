@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.1
+
+- Redesigned visual identity to Matte Monochrome + Signal Crimson (replacing Studio Cobalt).
+- Replaced launcher icon, top-bar brand mark, monochrome icon, and Quick Settings tile icon with Dual Mixer Faders.
+- Collapsed experimental `AudioPlaybackCapture` mirror/reroute (Beta) inside `Devices` with clearer non-root limitations copy.
+- Toned down secondary chrome accents so Signal Crimson highlights active hardware states cleanly.
+- Requests audio, Bluetooth, and notification permissions together on first launch.
+- Added one-tap **Lock social apps** shortcut in `Apps` and direct **Shizuku** / **Developer options** buttons in the Focus Lock sheet.
+
 ## v0.1.0
 
 - Initial public release of SplitAudio (`com.karuhundeveloper.splitaudio`).

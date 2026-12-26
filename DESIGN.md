@@ -49,37 +49,38 @@ app/src/main/java/com/karuhundeveloper/splitaudio/
 
 ## Visual identity
 
-Design Read: *utility audio-routing control panel for Android listeners using Bluetooth speakers and social media apps, in a matte Studio Patchbay style, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.*
+Design Read: *utility audio-routing control panel for Android listeners using Bluetooth speakers and social media apps, in a Braun / Leica-inspired matte monochrome studio hardware style, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.*
 
 Distinct from sibling apps:
 - `CameraTransfer`: Signal Vermilion (`#D1431B`)
 - `TeddyGuard`: Warm Orange (`#ED6A1E`)
 - `ToneDrop`: Acoustic Teal
-- **SplitAudio**: **Studio Cobalt** (`#1B4FD8` light, `#5A8BFF` dark) on cool matte slate paper (`#F4F5F7`) and deep slate carbon (`#0B0D11`).
+- **SplitAudio**: **Matte Monochrome + Signal Crimson** (`#C81E1E` light, `#FF5A52` dark) on stone paper (`#F3F3F1`) and deep carbon (`#0B0B0C`).
 
 ### Palette tokens
 
 | Token | Light | Dark | Purpose |
 | --- | --- | --- | --- |
-| `background` | `#F4F5F7` | `#0B0D11` | Neutral ground plane |
-| `surface` | `#FFFFFF` | `#14171E` | Cards and bottom sheets |
-| `surfaceMuted` | `#E8EAEF` | `#1E222C` | Segmented tracks and command blocks |
-| `text` | `#111318` | `#F2F4F8` | Primary readable text |
-| `muted` | `#5A606D` | `#9AA2B1` | Secondary labels (WCAG AA contrast) |
-| `accent` | `#1B4FD8` | `#5A8BFF` | Primary interactive accent |
-| `onAccent` | `#FFFFFF` | `#07122B` | High-contrast text on accent fill |
-| `success` | `#127347` | `#3CCB88` | Verified active / available state |
-| `warningText` | `#7A4800` | `#F5BE69` | OS limitation and pending notices |
-| `error` | `#B42318` | `#F97066` | Real failures and stop action |
+| `background` | `#F3F3F1` | `#0B0B0C` | Neutral matte ground plane |
+| `surface` | `#FFFFFF` | `#141416` | Cards and bottom sheets |
+| `surfaceMuted` | `#E6E6E2` | `#1E1E22` | Segmented tracks and command blocks |
+| `text` | `#121214` | `#F5F5F4` | Primary readable text |
+| `muted` | `#57575C` | `#9B9BA3` | Secondary labels (WCAG AA contrast) |
+| `accent` | `#C81E1E` | `#FF5A52` | Restrained ON-AIR / active state accent |
+| `onAccent` | `#FFFFFF` | `#180807` | High-contrast text on accent fill |
+| `success` | `#166534` | `#3CCB88` | Verified active / available state |
+| `warningText` | `#784A00` | `#F2C16E` | OS limitation and pending notices |
+| `error` | `#B91C1C` | `#FF6B63` | Real failures and stop action |
 
 ### Icon & identity motif
 
-`SplitAudioMark` depicts a rounded matte Studio Cobalt hardware tile with one incoming white bus stem splitting through a central obsidian junction node into two parallel rails: upper crisp white rail (Bluetooth/Music) and lower obsidian rail (Phone Speaker/Social).
+`SplitAudioMark` depicts a matte graphite studio mixer tile with two bold vertical fader tracks: a high **Signal Crimson** fader on the left (Music / Bluetooth) and a low matte white fader on the right (Social / Speaker), each with a crisp detent line.
 
 ### Design decisions (one-line reasons)
 
-- **Why Studio Cobalt:** Evokes studio audio patchbays and cleanly separates SplitAudio from sibling Karuhun Developer apps without using generic purple-neon gradients.
+- **Why Matte Monochrome + Signal Crimson:** Gives SplitAudio a calm, unmistakable audio-hardware character (like a physical REC/ON-AIR switch) with zero generic AI blue.
 - **Why system sans-serif with `tnum`:** Keeps device readouts, dBFS meters, and counters aligned with zero decorative monospace bloat.
 - **Why dual primary cards + calm bottom card:** Preserves the clean muscle memory from `CameraTransfer` while elevating live Focus Guard state and connected devices as the clear focal point.
+- **Why collapsed Beta mirror section:** Keeps the `Audio Patchbay` screen focused on real mic testing and connected hardware while leaving `AudioPlaybackCapture` accessible for users who want to experiment.
 - **Why no endless pulsing dots or loops (MOTION 1):** Audio utilities should stay calm during playback; motion is limited to spring thumb slides and color state changes.
 - **Why separate `CaptureRerouteService`:** Keeps the always-on guard service free of `mediaProjection` type requirements on Android 14+ so toggling Focus Guard never triggers projection prompts.
