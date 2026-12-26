@@ -12,6 +12,9 @@
     <string name="action_copied">Disalin ke papan klip</string>
     <string name="action_refresh">Muat ulang</string>
     <string name="action_apply_now">Terapkan kunci fokus</string>
+    <string name="action_lock_social">Kunci semua medsos</string>
+    <string name="action_open_shizuku_site">Pasang Shizuku (tanpa PC)</string>
+    <string name="action_open_dev_options">Opsi pengembang</string>
     <string name="action_adb_commands">Perintah ADB</string>
     <string name="action_open_settings">Buka pengaturan</string>
     <string name="action_check_updates">Cek pembaruan</string>
@@ -88,7 +91,8 @@
     <string name="focus_verified_on">Terverifikasi diabaikan</string>
     <string name="focus_pending_apply">Menunggu ADB / Shizuku</string>
     <string name="capture_flag_label">Ikutkan ke tangkapan Beta</string>
-    <string name="banner_standard_mode">Mode standar non-root: ketuk Perintah ADB untuk menerapkan kunci fokus lewat komputer, atau pasang Shizuku untuk kontrol sekali ketuk di HP.</string>
+    <string name="banner_standard_mode">2 langkah simpel: ketuk Kunci semua medsos, lalu terapkan lewat Shizuku (langsung dari HP tanpa PC) atau salin perintah ADB sekali saja.</string>
+    <string name="social_locked_toast">%1$d aplikasi medsos dikunci</string>
     <string name="banner_output_limit">Pemisahan output senyap per aplikasi butuh izin sistem MODIFY_AUDIO_ROUTING (root). Target output dipakai sebagai preset untuk AudioPlaybackCapture Beta.</string>
 
     <string name="devices_title">Panel Perangkat Audio</string>
@@ -102,11 +106,12 @@
     <string name="mic_monitor_label">Pantau ke speaker output</string>
     <string name="mic_permission_denied">Izin mikrofon ditolak. Aktifkan di Pengaturan untuk menguji input.</string>
 
-    <string name="capture_section_title">Penerusan AudioPlaybackCapture (Beta)</string>
-    <string name="capture_section_desc">Menangkap audio USAGE_MEDIA aplikasi yang mengizinkan via MediaProjection dan memutar salinannya ke output pilihan. Di Android non-root, aplikasi yang menolak tangkapan akan senyap dan output asli tidak dibisukan.</string>
+    <string name="capture_section_title">Mirror / reroute audio (Beta)</string>
+    <string name="capture_collapsed_hint">Eksperimental via MediaProjection. Output asli tidak dibisukan di non-root.</string>
+    <string name="capture_section_desc">Menyalin audio USAGE_MEDIA aplikasi yang mengizinkan lewat MediaProjection lalu memutarnya ke output lain. Di Android non-root, aplikasi yang melarang capture akan senyap dan suara asli tetap bunyi (bisa dobel). Gunakan Penjaga Fokus untuk mencegah video medsos memutus musik.</string>
     <string name="capture_target_label">Output tujuan</string>
-    <string name="capture_start">Mulai penerusan</string>
-    <string name="capture_stop">Hentikan penerusan</string>
+    <string name="capture_start">Mulai mirror (Beta)</string>
+    <string name="capture_stop">Hentikan mirror</string>
     <string name="capture_all_apps">Jika belum ada aplikasi ditandai di menu Aplikasi, Android menangkap semua aplikasi media yang mendukung.</string>
     <string name="capture_active_status">Berjalan: %1$s</string>
 
@@ -136,8 +141,8 @@
     <string name="cap_shizuku_no_perm">Berjalan, butuh izin</string>
     <string name="cap_miui_tip">Catatan MIUI / HyperOS: atur Penghemat baterai ke Tanpa batasan untuk SplitAudio agar layanan latar belakang tidak dimatikan.</string>
 
-    <string name="adb_sheet_title">Perintah ADB Kunci Fokus</string>
-    <string name="adb_sheet_desc">Jalankan sekali dari komputer lewat USB atau Wireless Debugging. Tidak butuh root.</string>
+    <string name="adb_sheet_title">Terapkan Kunci Fokus</string>
+    <string name="adb_sheet_desc">Android melarang aplikasi biasa menjalankan perintah ADB langsung. Biar bisa langsung dari HP tanpa PC, pasang Shizuku (lewat Wireless Debugging), lalu ketuk Terapkan di SplitAudio. Atau jalankan perintah ini sekali dari komputer:</string>
     <string name="adb_empty_apps">Aktifkan Cegah rebut fokus minimal pada satu aplikasi medsos di menu Aplikasi terlebih dahulu.</string>
     <string name="adb_apply_label">Kunci aplikasi terpilih</string>
     <string name="adb_restore_label">Kembalikan default</string>

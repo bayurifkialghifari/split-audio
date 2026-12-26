@@ -91,6 +91,7 @@ fun AppsScreen(
     onBack: () -> Unit,
     onRefresh: () -> Unit,
     onUpdateRule: (AppRule) -> Unit,
+    onLockAllSocial: () -> Unit,
     onApplyFocusLocks: () -> Unit,
     onOpenAdbSheet: () -> Unit,
 ) {
@@ -184,7 +185,20 @@ fun AppsScreen(
                     },
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(
+                        onClick = onLockAllSocial,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.text,
+                            contentColor = palette.surface,
+                        ),
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(stringResource(R.string.action_lock_social))
+                    }
                     if (capabilities.canModifyAppOpsFocus) {
                         Button(
                             onClick = onApplyFocusLocks,

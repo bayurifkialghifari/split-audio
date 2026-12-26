@@ -35,6 +35,7 @@ import com.karuhundeveloper.splitaudio.core.Prefs
 import com.karuhundeveloper.splitaudio.core.RuntimeState
 import com.karuhundeveloper.splitaudio.core.SessionLog
 import com.karuhundeveloper.splitaudio.core.UpdateUiState
+import com.karuhundeveloper.splitaudio.engine.AppCategory
 import com.karuhundeveloper.splitaudio.engine.AppRule
 import com.karuhundeveloper.splitaudio.engine.FocusAction
 import com.karuhundeveloper.splitaudio.engine.InputTarget
@@ -115,6 +116,7 @@ fun SplitAudioRoot(
     }
     val hasUpdateAvailable = latestRelease != null && updater.isNewer(latestRelease!!.tag)
     val copiedMsg = stringResource(R.string.action_copied)
+    val socialLockedFmt = stringResource(R.string.social_locked_toast)
 
     fun refreshCapabilities() {
         scope.launch {
@@ -258,6 +260,22 @@ fun SplitAudioRoot(
                     onBack = { route = Route.HOME },
                     onRefresh = { loadApps(); refreshCapabilities() },
                     onUpdateRule = ::updateRule,
+                    onLockAllSocial = {
+                        val socialApps = apps.filter { it.category == AppCategory.SOCIAL }
+                        if (socialApps.isNotEmpty()) {
+                            val next = rules.toMutableMap()
+                            socialApps.forEach { app ->
+                                val existing = next[app.packageName] ?: AppRule(app.packageName)
+                                next[app.packageName] = existing.copy(focusAction = FocusAction.BLOCK_FOCUS_STEAL)
+                            }
+                            RuntimeState.setRules(next)
+                            prefs.saveRules(next)
+                            SessionLog.add(LogCategory.FOCUS, "Selected ${socialApps.size} social apps for focus lock")
+                            scope.launch {
+                                snackbar.showSnackbar(String.format(socialLockedFmt, socialApps.size))
+                            }
+                        }
+                    },
                     onApplyFocusLocks = {
                         scope.launch {
                             applyingRules = true
@@ -347,6 +365,17 @@ fun SplitAudioRoot(
         AdbCommandsSheet(
             lockedPackages = lockedPkgs,
             onCopy = ::copyToClipboard,
+            onOpenShizukuSite = { openUrl("https://shizuku.rikka.app/") },
+            onOpenDevOptions = {
+                runCatching {
+                    context.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }.onFailure {
+                    openUrl("https://shizuku.rikka.app/guide/setup/")
+                }
+            },
             onDismiss = { showAdbSheet = false },
         )
     }

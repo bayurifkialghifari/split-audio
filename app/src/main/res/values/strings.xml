@@ -12,6 +12,9 @@
     <string name="action_copied">Copied to clipboard</string>
     <string name="action_refresh">Refresh</string>
     <string name="action_apply_now">Apply focus lock</string>
+    <string name="action_lock_social">Lock social apps</string>
+    <string name="action_open_shizuku_site">Get Shizuku (no PC)</string>
+    <string name="action_open_dev_options">Developer options</string>
     <string name="action_adb_commands">ADB commands</string>
     <string name="action_open_settings">Open settings</string>
     <string name="action_check_updates">Check updates</string>
@@ -88,7 +91,8 @@
     <string name="focus_verified_on">Verified ignored</string>
     <string name="focus_pending_apply">Pending ADB / Shizuku</string>
     <string name="capture_flag_label">Include in Beta capture</string>
-    <string name="banner_standard_mode">Non-root Standard mode: tap ADB commands to apply focus locks from a computer, or install Shizuku for one-tap control on phone.</string>
+    <string name="banner_standard_mode">2 quick steps: tap Lock social apps, then apply with Shizuku (directly on phone, no PC) or copy the ADB command once.</string>
+    <string name="social_locked_toast">Locked %1$d social apps</string>
     <string name="banner_output_limit">Per-app silent output splitting requires system MODIFY_AUDIO_ROUTING (root). Selected output targets work as presets for Beta AudioPlaybackCapture.</string>
 
     <string name="devices_title">Audio Patchbay</string>
@@ -102,11 +106,12 @@
     <string name="mic_monitor_label">Monitor to output speaker</string>
     <string name="mic_permission_denied">Microphone permission was denied. Enable it in Settings to test inputs.</string>
 
-    <string name="capture_section_title">AudioPlaybackCapture reroute (Beta)</string>
-    <string name="capture_section_desc">Captures eligible USAGE_MEDIA apps via MediaProjection and plays a copy to the selected target output. On non-root Android, apps that opt out of capture produce silence and original output is not muted.</string>
+    <string name="capture_section_title">Audio mirror / reroute (Beta)</string>
+    <string name="capture_collapsed_hint">Experimental MediaProjection copy. Does not mute original on non-root.</string>
+    <string name="capture_section_desc">Copies eligible USAGE_MEDIA audio via MediaProjection and plays it to another output. On non-root Android, apps that disallow capture stay silent and the original audio keeps playing (may double up). Use Focus Guard instead to stop social videos from pausing music.</string>
     <string name="capture_target_label">Target output</string>
-    <string name="capture_start">Start capture reroute</string>
-    <string name="capture_stop">Stop capture reroute</string>
+    <string name="capture_start">Start mirror (Beta)</string>
+    <string name="capture_stop">Stop mirror</string>
     <string name="capture_all_apps">If no apps are flagged in Apps, Android captures all eligible media apps.</string>
     <string name="capture_active_status">Running: %1$s</string>
 
@@ -136,8 +141,8 @@
     <string name="cap_shizuku_no_perm">Running, needs permission</string>
     <string name="cap_miui_tip">MIUI / HyperOS note: set Battery saver to No restrictions for SplitAudio so the background guard stays alive.</string>
 
-    <string name="adb_sheet_title">ADB Focus Lock Commands</string>
-    <string name="adb_sheet_desc">Run these once from a computer connected via USB or Wireless Debugging. No root required.</string>
+    <string name="adb_sheet_title">Apply Focus Lock</string>
+    <string name="adb_sheet_desc">Normal Android apps cannot run ADB commands directly for security reasons. To run from your phone with no PC, install Shizuku (Wireless Debugging), then tap Apply inside SplitAudio. Or run these commands once from a computer:</string>
     <string name="adb_empty_apps">Turn on Block focus steal on at least one social app in Apps first.</string>
     <string name="adb_apply_label">Lock selected apps</string>
     <string name="adb_restore_label">Restore defaults</string>

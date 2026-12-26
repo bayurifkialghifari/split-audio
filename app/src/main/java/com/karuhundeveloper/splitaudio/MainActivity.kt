@@ -33,6 +33,23 @@ class MainActivity : ComponentActivity() {
     private var pendingMicTestAfterPermission = false
     private var pendingCaptureUids: IntArray = IntArray(0)
 
+    private val startupPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
+    ) { results ->
+        if (results[Manifest.permission.BLUETOOTH_CONNECT] == true) {
+            deviceMonitor.refreshDevices()
+        }
+        if (results[Manifest.permission.RECORD_AUDIO] == false) {
+            RuntimeState.setMicError(getString(R.string.mic_permission_denied))
+        } else if (results[Manifest.permission.RECORD_AUDIO] == true) {
+            RuntimeState.setMicError(null)
+        }
+        if (pendingStartServiceAfterPermission) {
+            pendingStartServiceAfterPermission = false
+            SplitAudioService.start(this)
+        }
+    }
+
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) {
@@ -40,12 +57,6 @@ class MainActivity : ComponentActivity() {
             pendingStartServiceAfterPermission = false
             SplitAudioService.start(this)
         }
-    }
-
-    private val bluetoothPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) {
-        deviceMonitor.refreshDevices()
     }
 
     private val micPermissionLauncher = registerForActivityResult(
@@ -101,11 +112,27 @@ class MainActivity : ComponentActivity() {
             startGuardService()
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            bluetoothPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+        val missingStartupPermissions = buildList {
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.RECORD_AUDIO)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.BLUETOOTH_CONNECT) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.BLUETOOTH_CONNECT)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        if (missingStartupPermissions.isNotEmpty()) {
+            startupPermissionsLauncher.launch(missingStartupPermissions.toTypedArray())
         }
 
         setContent {

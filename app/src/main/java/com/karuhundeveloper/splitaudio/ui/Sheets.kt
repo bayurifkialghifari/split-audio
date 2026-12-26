@@ -338,6 +338,8 @@ private fun CapRow(
 fun AdbCommandsSheet(
     lockedPackages: List<String>,
     onCopy: (String) -> Unit,
+    onOpenShizukuSite: () -> Unit,
+    onOpenDevOptions: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val palette = SplitAudioThemeTokens.palette
@@ -367,6 +369,32 @@ fun AdbCommandsSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.muted,
             )
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = onOpenShizukuSite,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = palette.text,
+                        contentColor = palette.surface,
+                    ),
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Text(stringResource(R.string.action_open_shizuku_site), fontSize = 12.sp)
+                }
+                OutlinedButton(
+                    onClick = onOpenDevOptions,
+                    modifier = Modifier.weight(1f),
+                    border = BorderStroke(1.dp, palette.border),
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Text(stringResource(R.string.action_open_dev_options), fontSize = 12.sp, color = palette.text)
+                }
+            }
             Spacer(modifier = Modifier.height(16.dp))
 
             if (lockedPackages.isEmpty()) {
